@@ -1,5 +1,10 @@
 # 浮空城 · 第一层「风息原」
 
+> **在线试玩**：<https://senlinyao.github.io/yishijie/>
+> **源码仓库**：<https://github.com/senlinyao/yishijie>
+> **发布包**（TapTap 独立包，396,469 B）：<https://github.com/senlinyao/yishijie/releases/download/v0.9/yishijie-taptap.zip>
+> **隐私政策**：<https://senlinyao.github.io/yishijie/docs/privacy.html>
+
 纯代码 WebGL（three r160）做的异世界：山川、大片草原、一条 S 形溪流和一个湖，一个背剑的绿披风冒险者能在里面奔跑、跳跃、涉水、挥剑、放法术。画风走治愈 / 吉卜力质感，设定朝「刀剑神域 · 艾恩葛朗特」的浮空层靠（原创美术，不照搬角色）。
 
 ## 怎么玩
