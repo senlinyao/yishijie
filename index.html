@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<title>浮空城 · 第一层「风息原」</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- 载入层 -->
+<div id="loader" class="layer">
+  <div class="loader-inner">
+    <div class="crest">
+      <svg viewBox="0 0 100 100" width="76" height="76">
+        <circle cx="50" cy="50" r="46" class="crest-ring" />
+        <circle cx="50" cy="50" r="34" class="crest-ring2" />
+        <path d="M50 22 L66 50 L50 78 L34 50 Z" class="crest-gem" />
+        <path d="M50 34 L58 50 L50 66 L42 50 Z" class="crest-gem2" />
+      </svg>
+    </div>
+    <h1>浮空城<span>·</span>第一层</h1>
+    <h2>风 息 原</h2>
+    <div class="rule"></div>
+    <p class="tagline">山川 / 草原 / 溪流 —— 一段可以奔跑与跳跃的原野</p>
+    <div class="bar"><i id="barFill"></i></div>
+    <div id="loadTip" class="tip">正在构筑地形…</div>
+    <button id="enterBtn" class="enter" disabled>正在载入</button>
+    <p class="foot">WASD 移动 · Shift 疾跑 · 空格 跳跃（空中再按可起飞）· 左键挥剑 · Q E R F 按住蓄力施法</p>
+  </div>
+</div>
+
+<!-- 游戏内 HUD -->
+<div id="hud" class="layer hidden">
+  <div class="place-card">
+    <div class="place-line"></div>
+    <div class="place-name">风 息 原</div>
+    <div class="place-sub">AINCRAD-LIKE · FLOOR 01</div>
+    <div class="place-meta"><span id="pcoord">X 0 · Z 0</span><span id="pstate">地面上</span></div>
+  </div>
+
+  <div class="timebar">
+    <button data-tod="0" class="tod active">午后</button>
+    <button data-tod="1" class="tod">黄昏</button>
+    <button data-tod="2" class="tod">蓝调</button>
+    <button data-tod="3" class="tod">夜晚</button>
+  </div>
+
+  <div class="hints" id="hints">
+    <span><b>W A S D</b> 移动</span><span><b>Shift</b> 疾跑</span><span><b>空格</b> 跳跃 · 空中连按起飞</span>
+    <span><b>左键</b> 三段剑技（横斩 / 上挑 / 旋斩·剑气）</span><span><b>Q E R F T G</b> 法术（按住蓄力）</span>
+    <span><b>C</b> 闪避冲刺</span><span><b>B</b> 两幕王战</span>
+    <span><b>拖拽</b> 转向</span><span><b>滚轮</b> 远近</span>
+  </div>
+
+  <div id="crosshair"></div>
+  <div id="hurtfx"></div>
+<div id="flashfx"></div>
+
+  <div class="vitals">
+    <div class="vrow">
+      <span class="vlabel">生命</span>
+      <div class="vbar"><i id="hpFill"></i></div>
+      <span class="vnum" id="hpText">100</span>
+    </div>
+    <div class="vrow">
+      <span class="vlabel">法力</span>
+      <div class="vbar mp"><i id="mpFill"></i></div>
+      <span class="vnum" id="mpText">100</span>
+    </div>
+  </div>
+
+  <div class="combo" id="combo"></div>
+
+  <div id="bossbar">
+    <div class="boss"><div class="bname">Hyperion<span>行走的太阳</span></div><div class="bbar"><i></i></div></div>
+    <div class="boss"><div class="bname">Nyx<span>吞光之月</span></div><div class="bbar"><i></i></div></div>
+  </div>
+  <div id="bossbanner"></div>
+  <div id="zonebanner"><div class="zb-name"></div><div class="zb-sub"></div><div class="zb-line"></div></div>
+  <div id="challenge"><b>B</b><span>接受遗迹的挑战</span></div>
+  <div id="death"><div class="d-wrap"><b>陨 落</b><span>灵魂正在回到风语镇</span><i class="d-line"></i></div></div>
+  <div id="toast"></div>
+  <div id="dashpips" title="闪避"><i></i><i></i><i></i><i></i><i></i><i></i><span>C 闪避</span></div>
+
+  <div id="chargebar" class="chargebar"><i id="chargeFill"></i><span>蓄 力</span></div>
+  <div id="flybar" class="flybar">飞翔 · <b>空格</b> 上升 · <b>Shift</b> 俯冲加速 · <b>A/D</b> 侧倾</div>
+
+  <div class="skillbar" id="skillbar">
+    <div class="skill" data-skill="attack"><b>左键</b><span>斩</span><i class="cd"></i></div>
+    <div class="skill" data-skill="fire"><b>Q</b><span>火</span><i class="cd"></i></div>
+    <div class="skill" data-skill="frost"><b>E</b><span>冰</span><i class="cd"></i></div>
+    <div class="skill" data-skill="thunder"><b>R</b><span>雷</span><i class="cd"></i></div>
+    <div class="skill" data-skill="wind"><b>F</b><span>风</span><i class="cd"></i></div>
+    <div class="skill" data-skill="void"><b>T</b><span>黑</span><i class="cd"></i></div>
+    <div class="skill" data-skill="earth"><b>G</b><span>裂</span><i class="cd"></i></div>
+  </div>
+
+  <div class="crosshair-hint" id="lockHint">按住鼠标左键拖动视角</div>
+  <div id="fps" class="fps"></div>
+</div>
+
+<div id="fade" class="fade"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
+
